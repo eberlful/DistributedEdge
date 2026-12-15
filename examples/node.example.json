@@ -1,0 +1,30 @@
+{
+  "node_id": "ipc-a",
+  "host": "0.0.0.0",
+  "port": 8443,
+  "state_path": "/data/jobs.sqlite",
+  "cert": "/config/ipc-a.crt",
+  "key": "/config/ipc-a.key",
+  "ca": "/config/site-ca.crt",
+  "clock": {"trust_local": false},
+  "peers": {},
+  "apps": {
+    "inspection": {
+      "token_sha256": "REPLACE_WITH_SHA256_OF_RANDOM_SITE_TOKEN",
+      "profiles": ["ocr.en.v1"],
+      "default_priority": "normal",
+      "max_priority": "normal"
+    }
+  },
+  "profiles": {
+    "ocr.en.v1": {"kind": "ocr", "language": "eng", "parallelism": 1}
+  },
+  "limits": {
+    "max_running": 1,
+    "max_queued": 16,
+    "max_queue_bytes": 16777216,
+    "max_storage_bytes": 67108864,
+    "max_dispatch": 4,
+    "max_attempts": 2
+  }
+}
